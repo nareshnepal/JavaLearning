@@ -1,8 +1,10 @@
-package com.nareshnepal.dsa.concurrentcollections;
+package com.nareshnepal.dsa.datastructures.concurrentcollections;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
+// CME - Concurrent Modification Exception
 public class CMEExampleSameThread {
     public static void main(String[] args) {
 

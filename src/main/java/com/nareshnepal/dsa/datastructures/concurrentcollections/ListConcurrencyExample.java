@@ -1,4 +1,4 @@
-package com.nareshnepal.dsa.concurrentcollections;
+package com.nareshnepal.dsa.datastructures.concurrentcollections;
 
 import java.util.ArrayList;
 import java.util.List;

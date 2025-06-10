@@ -1,4 +1,4 @@
-package com.nareshnepal.dsa.collections.queues;
+package com.nareshnepal.dsa.datastructures.collections.queues;
 
 import java.util.*;
 

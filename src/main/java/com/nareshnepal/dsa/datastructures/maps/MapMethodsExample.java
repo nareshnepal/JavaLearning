@@ -1,4 +1,4 @@
-package com.nareshnepal.dsa.maps;
+package com.nareshnepal.dsa.datastructures.maps;
 
 import java.util.HashMap;
 import java.util.Map;

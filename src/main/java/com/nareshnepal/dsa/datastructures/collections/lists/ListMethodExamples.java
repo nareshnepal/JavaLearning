@@ -1,4 +1,4 @@
-package com.nareshnepal.dsa.collections.lists;
+package com.nareshnepal.dsa.datastructures.collections.lists;
 
 import java.util.*;
 

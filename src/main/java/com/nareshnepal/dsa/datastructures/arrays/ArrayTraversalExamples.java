@@ -3,7 +3,7 @@
  * It demonstrates various ways to traverse an array in Java.
  */
 
-package com.nareshnepal.dsa.arrays;
+package com.nareshnepal.dsa.datastructures.arrays;
 
 import java.util.Arrays;
 import java.util.Iterator;
