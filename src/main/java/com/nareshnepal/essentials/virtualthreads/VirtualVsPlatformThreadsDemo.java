@@ -13,7 +13,7 @@ public class VirtualVsPlatformThreadsDemo {
     private static final int TASKS = 2_000;
     private static final long BLOCK_MS = 50;
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         System.out.println("=== Virtual vs Platform Threads ===");
         System.out.println("Tasks: " + TASKS + ", each blocks " + BLOCK_MS + " ms\n");
 
@@ -22,37 +22,28 @@ public class VirtualVsPlatformThreadsDemo {
 
         System.out.println("\nPlatform threads (fixed pool of 50): " + platformMs + " ms");
         System.out.println("Virtual threads (one per task):      " + virtualMs + " ms");
-        System.out.println("Virtual was ~" + (platformMs / Math.max(virtualMs, 1)) + "x faster here");
+        double speedup = (double) platformMs / Math.max(virtualMs, 1);
+        System.out.printf("Virtual was ~%.1fx faster here%n", speedup);
     }
 
-    private static long runWithPlatformThreads() throws InterruptedException {
+    private static long runWithPlatformThreads() {
         System.out.println("Running with platform thread pool...");
-        long start = System.currentTimeMillis();
-        ExecutorService executor = Executors.newFixedThreadPool(50);
-        try {
-            for (int i = 0; i < TASKS; i++) {
-                executor.submit(VirtualVsPlatformThreadsDemo::simulateBlockingIo);
-            }
-        } finally {
-            executor.shutdown();
-            executor.awaitTermination(5, TimeUnit.MINUTES);
-        }
-        return System.currentTimeMillis() - start;
+        return measure(Executors.newFixedThreadPool(50));
     }
 
-    private static long runWithVirtualThreads() throws InterruptedException {
+    private static long runWithVirtualThreads() {
         System.out.println("Running with virtual threads...");
-        long start = System.currentTimeMillis();
-        ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
-        try {
+        return measure(Executors.newVirtualThreadPerTaskExecutor());
+    }
+
+    private static long measure(ExecutorService executor) {
+        long start = System.nanoTime();
+        try (executor) {
             for (int i = 0; i < TASKS; i++) {
                 executor.submit(VirtualVsPlatformThreadsDemo::simulateBlockingIo);
             }
-        } finally {
-            executor.shutdown();
-            executor.awaitTermination(5, TimeUnit.MINUTES);
         }
-        return System.currentTimeMillis() - start;
+        return TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
     }
 
     /** Pretend HTTP / DB call that blocks the thread. */
